@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10120f">
+  <meta name="description" content="A fast offline scientific, symbolic, statistical, matrix, unit and arbitrary-precision calculator.">
+  <title>Super Powerful Calculator</title>
+  <style>/*__CALCULATOR_CSS__*/</style>
+</head>
+<body>
+  <noscript>This calculator requires JavaScript.</noscript>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="Super Powerful Calculator home">
+        <span class="brand-mark">SPC</span>
+        <span><strong>SUPER POWERFUL</strong><small>CALCULATOR / OFFLINE ENGINE</small></span>
+      </a>
+      <div class="status-strip" aria-label="Calculator status">
+        <span><i class="status-dot"></i> LOCAL</span>
+        <label>PRECISION
+          <select id="precision" aria-label="Decimal precision">
+            <option value="64">64</option>
+            <option value="128" selected>128</option>
+            <option value="256">256</option>
+            <option value="512">512</option>
+            <option value="1024">1,024</option>
+            <option value="2048">2,048</option>
+          </select>
+        </label>
+        <button id="angleMode" class="text-button" type="button" aria-label="Change angle mode">RAD</button>
+        <button id="openHelp" class="text-button" type="button">GUIDE</button>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <aside class="function-rack" aria-label="Function library">
+        <div class="rack-heading">
+          <span>FUNCTION LIBRARY</span><span>01—09</span>
+        </div>
+        <div class="category-tabs" role="tablist" aria-label="Function categories">
+          <button class="category-tab active" data-category="scientific" type="button">SCI</button>
+          <button class="category-tab" data-category="algebra" type="button">ALG</button>
+          <button class="category-tab" data-category="calculus" type="button">CALC</button>
+          <button class="category-tab" data-category="statistics" type="button">STAT</button>
+          <button class="category-tab" data-category="matrix" type="button">MAT</button>
+          <button class="category-tab" data-category="number" type="button">N°</button>
+          <button class="category-tab" data-category="units" type="button">UNIT</button>
+          <button class="category-tab" data-category="constants" type="button">CONST</button>
+        </div>
+        <div id="functionGrid" class="function-grid"></div>
+        <div class="rack-note">
+          <span>ENGINE LIMITS</span>
+          <p>Configurable to 2,048 significant digits. Very large jobs run off the interface thread and can be cancelled.</p>
+        </div>
+      </aside>
+
+      <section class="calculator-deck" aria-label="Calculator">
+        <div class="deck-labels"><span>EXPRESSION</span><span id="jobState">READY</span></div>
+        <div class="display-frame">
+          <textarea id="expression" rows="3" spellcheck="false" autocomplete="off" aria-label="Mathematical expression" placeholder="Type an expression, e.g. 2^1024, det([[1,2],[3,4]]) or 12 inch to cm"></textarea>
+          <div class="result-block" aria-live="polite">
+            <span class="result-prefix">=</span>
+            <output id="result">0</output>
+          </div>
+          <div class="result-meta">
+            <span id="resultType">BIGNUMBER READY</span>
+            <span id="computeTime">0.0 MS</span>
+          </div>
+        </div>
+
+        <div class="quick-row" aria-label="Quick actions">
+          <button data-action="memory-clear" type="button">MC</button>
+          <button data-action="memory-recall" type="button">MR</button>
+          <button data-action="memory-add" type="button">M+</button>
+          <button data-action="memory-subtract" type="button">M−</button>
+          <button data-insert="Ans" type="button">ANS</button>
+          <button id="copyResult" type="button">COPY</button>
+        </div>
+
+        <div class="keypad" aria-label="Calculator keypad">
+          <button class="key utility" data-action="clear" type="button">AC</button>
+          <button class="key utility" data-action="backspace" type="button">⌫</button>
+          <button class="key utility" data-insert="(" type="button">(</button>
+          <button class="key utility" data-insert=")" type="button">)</button>
+          <button class="key operator" data-insert="/" type="button">÷</button>
+          <button class="key operator" data-insert="^" type="button">xʸ</button>
+
+          <button class="key" data-insert="7" type="button">7</button>
+          <button class="key" data-insert="8" type="button">8</button>
+          <button class="key" data-insert="9" type="button">9</button>
+          <button class="key function" data-template="sqrt(|)" type="button">√</button>
+          <button class="key function trig-key" data-template="sin(|)" type="button">sin</button>
+          <button class="key operator" data-insert="*" type="button">×</button>
+
+          <button class="key" data-insert="4" type="button">4</button>
+          <button class="key" data-insert="5" type="button">5</button>
+          <button class="key" data-insert="6" type="button">6</button>
+          <button class="key function" data-template="log10(|)" type="button">log</button>
+          <button class="key function trig-key" data-template="cos(|)" type="button">cos</button>
+          <button class="key operator" data-insert="-" type="button">−</button>
+
+          <button class="key" data-insert="1" type="button">1</button>
+          <button class="key" data-insert="2" type="button">2</button>
+          <button class="key" data-insert="3" type="button">3</button>
+          <button class="key function" data-template="ln(|)" type="button">ln</button>
+          <button class="key function trig-key" data-template="tan(|)" type="button">tan</button>
+          <button class="key operator" data-insert="+" type="button">+</button>
+
+          <button class="key" data-insert="0" type="button">0</button>
+          <button class="key" data-insert="." type="button">.</button>
+          <button class="key" data-insert="," type="button">,</button>
+          <button class="key function" data-insert="!" type="button">n!</button>
+          <button class="key function" data-insert="/100" type="button">%</button>
+          <button class="key equals" data-action="evaluate" type="button">=</button>
+        </div>
+
+        <section class="graph-lab" aria-label="Function graph">
+          <div class="section-bar">
+            <span>GRAPH LAB</span>
+            <button id="toggleGraph" class="text-button" type="button">OPEN</button>
+          </div>
+          <div id="graphBody" class="graph-body" hidden>
+            <div class="graph-controls">
+              <label>f(x)<input id="graphExpression" value="sin(x)" aria-label="Graph expression"></label>
+              <label>X MIN<input id="xMin" type="number" value="-10" step="any"></label>
+              <label>X MAX<input id="xMax" type="number" value="10" step="any"></label>
+              <button id="drawGraph" type="button">DRAW</button>
+            </div>
+            <canvas id="graphCanvas" width="960" height="420" aria-label="Graph plot"></canvas>
+            <p id="graphReadout">Move across the graph to inspect coordinates.</p>
+          </div>
+        </section>
+      </section>
+
+      <aside class="history-panel" aria-label="Calculation history">
+        <div class="rack-heading">
+          <span>HISTORY</span>
+          <button id="clearHistory" class="text-button" type="button">CLEAR</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="empty-state">Your calculations stay on this device.</p>
+        </div>
+        <div class="capability-index">
+          <div><strong>128</strong><span>DEFAULT DIGITS</span></div>
+          <div><strong>∞</strong><span>COMPLEX PLANE</span></div>
+          <div><strong>LOCAL</strong><span>DATA MODE</span></div>
+          <div><strong>0</strong><span>CLOUD CALLS</span></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="pinSetup" class="modal pin-modal">
+    <form method="dialog" id="pinSetupForm">
+      <div class="modal-kicker">FIRST-RUN PRIVACY SETUP</div>
+      <h2>Create a 6-digit PIN</h2>
+      <p>The calculator works without unlocking anything. Your PIN enables an optional encrypted local workspace. Entering the PIN on the calculator and pressing <strong>=</strong> unlocks it.</p>
+      <label>NEW PIN<input id="newPin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password" required></label>
+      <label>CONFIRM PIN<input id="confirmPin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password" required></label>
+      <p id="pinSetupError" class="form-error" role="alert"></p>
+      <div class="modal-actions">
+        <button value="cancel" id="skipPin" type="button">SET LATER</button>
+        <button value="default" type="submit">CREATE PIN</button>
+      </div>
+      <small>The PIN verifier and encrypted workspace are stored locally. The PIN itself is not stored.</small>
+    </form>
+  </dialog>
+
+  <dialog id="helpDialog" class="modal help-modal">
+    <form method="dialog">
+      <div class="modal-kicker">OPERATOR GUIDE</div>
+      <h2>One engine, many branches of mathematics</h2>
+      <div class="help-grid">
+        <section><h3>Arithmetic & precision</h3><p><code>2^4096</code><br><code>1000!</code><br><code>1/3 + 2/7</code></p></section>
+        <section><h3>Algebra & calculus</h3><p><code>simplify(2x + 3x)</code><br><code>diff(sin(x)^2, x)</code><br><code>rationalize(0.333333)</code></p></section>
+        <section><h3>Matrix & statistics</h3><p><code>det([[1,2],[3,4]])</code><br><code>inv([[1,2],[3,4]])</code><br><code>mean([2,4,8])</code></p></section>
+        <section><h3>Number theory</h3><p><code>isprime(32416190071)</code><br><code>factor(600851475143)</code><br><code>fib(10000)</code></p></section>
+        <section><h3>Complex & units</h3><p><code>sqrt(-1)</code><br><code>(2 + 3i)^20</code><br><code>12 inch to cm</code></p></section>
+        <section><h3>Privacy workspace</h3><p>Enter your six-digit PIN as the whole expression and press <code>=</code>. This feature stores encrypted notes locally. It does not install or hide device apps, and it cannot escape the browser or operating-system sandbox.</p></section>
+      </div>
+      <div class="modal-actions">
+        <button value="cancel" id="setupPinFromHelp" type="button">PIN SETTINGS</button>
+        <button value="default">CLOSE GUIDE</button>
+      </div>
+    </form>
+  </dialog>
+
+  <section id="vault" class="vault" hidden aria-label="Encrypted private workspace">
+    <header>
+      <div>
+        <span class="modal-kicker">ENCRYPTED / DEVICE-LOCAL</span>
+        <h2>Private workspace</h2>
+      </div>
+      <div class="vault-actions">
+        <span id="vaultSaveState">UNLOCKED</span>
+        <button id="exportVault" type="button">EXPORT ENCRYPTED BACKUP</button>
+        <button id="resetVault" class="danger" type="button">RESET</button>
+        <button id="lockVault" type="button">LOCK</button>
+      </div>
+    </header>
+    <main>
+      <section class="vault-notes">
+        <label for="vaultNotes">ENCRYPTED NOTES</label>
+        <textarea id="vaultNotes" placeholder="Private notes, formulas, variable definitions…"></textarea>
+      </section>
+      <section class="vault-snippets">
+        <div class="section-bar"><span>FORMULA SHELF</span><button id="addSnippet" type="button">ADD FORMULA</button></div>
+        <div id="snippetList"></div>
+      </section>
+    </main>
+    <footer>Protected with PBKDF2-SHA-256 and AES-GCM when Web Crypto is available. Lock the workspace before leaving the device.</footer>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script id="math-worker" type="text/plain">/*__MATHJS_WORKER__*/</script>
+  <script>/*__CALCULATOR_APP__*/</script>
+</body>
+</html>
