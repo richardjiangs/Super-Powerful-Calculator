@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#d5ff42">
+  <meta name="description" content="Download or run Super Powerful Calculator: an offline arbitrary-precision mathematical workbench for web, Mac and Android.">
+  <title>Super Powerful Calculator — Download or run online</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f0eee4;
+      --ink: #10120f;
+      --muted: #62665d;
+      --line: #1f221d;
+      --acid: #d5ff42;
+      --cyan: #74ecf2;
+      --orange: #ff9844;
+      --white: #fffef7;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        linear-gradient(rgba(16,18,15,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16,18,15,.045) 1px, transparent 1px),
+        var(--paper);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+    a { color: inherit; }
+    button, a.button {
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font: 700 11px/1 var(--mono);
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+    button:hover, a.button:hover { background: var(--ink); color: var(--acid); }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .page { max-width: 1480px; margin: 0 auto; background: rgba(240,238,228,.94); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+    nav {
+      min-height: 74px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; padding: 12px 18px; text-decoration: none; }
+    .brand-mark {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      background: var(--ink); color: var(--acid);
+      font: 900 15px/1 var(--mono); letter-spacing: -.04em;
+      clip-path: polygon(0 0,100% 0,100% 72%,72% 100%,0 100%);
+    }
+    .brand strong, .brand small { display: block; }
+    .brand strong { font-size: 13px; letter-spacing: .11em; }
+    .brand small { margin-top: 4px; color: var(--muted); font: 9px/1.2 var(--mono); letter-spacing: .14em; }
+    .nav-links { display: flex; align-items: stretch; }
+    .nav-links a { display: flex; align-items: center; padding: 0 18px; border-left: 1px solid var(--line); font: 10px/1 var(--mono); letter-spacing: .08em; text-decoration: none; }
+    .nav-links a:last-child { background: var(--acid); }
+
+    .hero { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(320px,.55fr); min-height: 650px; border-bottom: 1px solid var(--line); }
+    .hero-copy { padding: clamp(32px, 6vw, 90px); display: flex; flex-direction: column; justify-content: space-between; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; font: 10px/1 var(--mono); letter-spacing: .16em; }
+    .eyebrow::before { content: ""; width: 42px; height: 3px; background: var(--acid); border: 1px solid var(--ink); }
+    h1 {
+      max-width: 980px;
+      margin: 28px 0;
+      font-size: clamp(58px, 9.8vw, 142px);
+      line-height: .82;
+      letter-spacing: -.085em;
+      text-transform: uppercase;
+    }
+    h1 span { display: block; color: transparent; -webkit-text-stroke: 2px var(--ink); }
+    .hero-copy > div > p { max-width: 740px; font-size: clamp(16px, 2vw, 22px); line-height: 1.5; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; padding: 0 22px; }
+    .button.primary { background: var(--ink); color: var(--acid); }
+    .button.primary:hover { background: var(--acid); color: var(--ink); }
+    .hero-index { display: grid; grid-template-rows: repeat(4, 1fr); border-left: 1px solid var(--line); }
+    .hero-index article { min-height: 140px; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; border-bottom: 1px solid var(--line); }
+    .hero-index article:nth-child(1) { background: var(--acid); }
+    .hero-index article:nth-child(2) { background: var(--cyan); }
+    .hero-index article:nth-child(3) { background: var(--orange); }
+    .hero-index article:nth-child(4) { border-bottom: 0; }
+    .hero-index span { font: 9px/1 var(--mono); letter-spacing: .14em; }
+    .hero-index strong { font: 800 clamp(28px, 4vw, 54px)/1 var(--mono); letter-spacing: -.06em; }
+
+    .ticker {
+      overflow: hidden;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--ink);
+      color: var(--paper);
+      white-space: nowrap;
+      font: 10px/1 var(--mono);
+      letter-spacing: .14em;
+    }
+    .ticker span { display: inline-block; padding-left: 12px; }
+    .ticker i { color: var(--acid); font-style: normal; padding: 0 18px; }
+
+    .section-heading { display: grid; grid-template-columns: 160px 1fr; border-bottom: 1px solid var(--line); }
+    .section-heading > span { padding: 22px; border-right: 1px solid var(--line); font: 10px/1 var(--mono); letter-spacing: .14em; }
+    .section-heading h2 { margin: 0; padding: 18px 24px 22px; font-size: clamp(34px, 6vw, 78px); line-height: .9; letter-spacing: -.06em; text-transform: uppercase; }
+
+    .device-area { border-bottom: 1px solid var(--line); }
+    .device-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+    .device-tabs button { min-height: 72px; border: 0; border-right: 1px solid var(--line); }
+    .device-tabs button[aria-selected="true"] { background: var(--acid); color: var(--ink); }
+    .device-panel { display: none; grid-template-columns: minmax(280px,.72fr) minmax(400px,1.28fr); min-height: 400px; }
+    .device-panel.active { display: grid; }
+    .device-summary { padding: clamp(28px, 5vw, 68px); border-right: 1px solid var(--line); }
+    .device-summary .device-number { color: var(--muted); font: 11px/1 var(--mono); }
+    .device-summary h3 { margin: 34px 0 18px; font-size: clamp(44px, 7vw, 92px); line-height: .84; letter-spacing: -.07em; text-transform: uppercase; }
+    .device-summary p { max-width: 560px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .device-summary .button { margin-top: 20px; }
+    .device-instructions { padding: clamp(28px, 5vw, 68px); background: var(--white); }
+    .device-instructions h4 { margin: 0 0 22px; font: 11px/1 var(--mono); letter-spacing: .14em; }
+    .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid #c7c6be; line-height: 1.5; }
+    .steps li::before { content: "0" counter(step); font: 700 13px/1.5 var(--mono); color: var(--muted); }
+    pre { overflow-x: auto; margin: 18px 0 0; padding: 16px; border-left: 4px solid var(--acid); background: var(--ink); color: var(--acid); font: 12px/1.75 var(--mono); }
+    .safety-note { margin-top: 18px; padding: 14px; border: 1px dashed var(--line); color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+    .feature { min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; border-right: 1px solid var(--line); }
+    .feature:nth-child(4n) { border-right: 0; }
+    .feature:nth-child(-n+4) { border-bottom: 1px solid var(--line); }
+    .feature-index { font: 10px/1 var(--mono); color: var(--muted); }
+    .feature h3 { margin: 34px 0 10px; font-size: 24px; line-height: 1; letter-spacing: -.04em; }
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .feature code { color: var(--ink); background: var(--acid); padding: 2px 4px; font-family: var(--mono); }
+
+    .privacy { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+    .privacy > div { padding: clamp(32px, 6vw, 82px); }
+    .privacy > div:first-child { background: var(--ink); color: var(--paper); }
+    .privacy h2 { margin: 20px 0; font-size: clamp(42px, 6vw, 86px); line-height: .88; letter-spacing: -.07em; text-transform: uppercase; }
+    .privacy p { max-width: 650px; color: #aeb2a6; line-height: 1.7; }
+    .privacy ul { padding-left: 18px; line-height: 2; }
+    .privacy .eyebrow::before { border-color: var(--paper); }
+    .privacy strong { color: var(--acid); }
+    .truth-card { display: flex; flex-direction: column; justify-content: center; background: var(--cyan); }
+    .truth-card p { color: var(--ink); font-size: 17px; }
+
+    .support { display: grid; grid-template-columns: 1fr 360px; min-height: 480px; border-bottom: 1px solid var(--line); }
+    .support-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 6vw, 84px); }
+    .support h2 { margin: 24px 0; font-size: clamp(46px, 8vw, 112px); line-height: .82; letter-spacing: -.08em; text-transform: uppercase; }
+    .address {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      max-width: 760px; padding: 15px; border: 1px solid var(--line);
+      background: var(--white); font: 12px/1.4 var(--mono); overflow-wrap: anywhere;
+    }
+    .address button { flex: 0 0 auto; min-height: 34px; padding: 0 12px; }
+    .qr { display: grid; place-items: center; padding: 36px; border-left: 1px solid var(--line); background: var(--acid); }
+    .qr img { width: 100%; max-width: 280px; height: auto; border: 14px solid white; image-rendering: crisp-edges; }
+    .qr span { margin-top: 16px; font: 9px/1 var(--mono); letter-spacing: .12em; }
+
+    footer { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 24px; background: var(--ink); color: var(--paper); }
+    footer p { max-width: 900px; margin: 0; color: #aeb2a6; font-size: 11px; line-height: 1.6; }
+    footer a { color: var(--acid); font: 10px/1 var(--mono); letter-spacing: .08em; }
+    .toast { position: fixed; right: 18px; bottom: 18px; z-index: 10; padding: 12px 16px; background: var(--ink); color: var(--acid); font: 11px/1 var(--mono); transform: translateY(140%); transition: transform .2s; }
+    .toast.show { transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-index { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); border-left: 0; border-top: 1px solid var(--line); }
+      .hero-index article { border-right: 1px solid var(--line); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature:nth-child(2n) { border-right: 0; }
+      .feature:nth-child(n) { border-bottom: 1px solid var(--line); }
+      .privacy { grid-template-columns: 1fr; }
+      .support { grid-template-columns: 1fr 300px; }
+    }
+    @media (max-width: 680px) {
+      .nav-links a:not(:last-child) { display: none; }
+      .hero { min-height: 0; }
+      .hero-copy { padding: 38px 20px; }
+      h1 { font-size: clamp(55px, 20vw, 92px); }
+      .section-heading { grid-template-columns: 1fr; }
+      .section-heading > span { border-right: 0; border-bottom: 1px solid var(--line); }
+      .device-tabs { grid-template-columns: 1fr; }
+      .device-tabs button { min-height: 50px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .device-panel.active { display: block; }
+      .device-summary { border-right: 0; border-bottom: 1px solid var(--line); }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { min-height: 220px; border-right: 0; }
+      .support { grid-template-columns: 1fr; }
+      .qr { border-left: 0; border-top: 1px solid var(--line); }
+      footer { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#">
+        <span class="brand-mark">SPC</span>
+        <span><strong>SUPER POWERFUL</strong><small>CALCULATOR / RELEASE 1.0</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">FEATURES</a>
+        <a href="#privacy">PRIVACY</a>
+        <a href="#support">SUPPORT</a>
+        <a href="Calculator.html">OPEN CALCULATOR ↗</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div>
+            <div class="eyebrow">ARBITRARY-PRECISION / OFFLINE / MULTI-PLATFORM</div>
+            <h1>Do the <span>math.</span></h1>
+            <p>A serious mathematical workbench in one self-contained HTML file: scientific calculation, symbolic simplification, derivatives, complex numbers, matrices, statistics, graphing, number theory, unit conversion and up to 2,048 significant digits.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="Calculator.html">TRY ONLINE — FREE</a>
+              <a class="button" href="#download">CHOOSE YOUR DEVICE ↓</a>
+            </div>
+          </div>
+          <div class="eyebrow">NO ACCOUNT / NO TELEMETRY / NO CLOUD REQUIRED</div>
+        </div>
+        <aside class="hero-index" aria-label="Product facts">
+          <article><span>PRECISION</span><strong>2,048</strong></article>
+          <article><span>CALCULATION THREAD</span><strong>WORKER</strong></article>
+          <article><span>PLATFORMS</span><strong>03</strong></article>
+          <article><span>PRICE</span><strong>FREE</strong></article>
+        </aside>
+      </section>
+
+      <div class="ticker" aria-hidden="true"><span>SCIENTIFIC <i>✦</i> ALGEBRA <i>✦</i> CALCULUS <i>✦</i> STATISTICS <i>✦</i> MATRICES <i>✦</i> COMPLEX NUMBERS <i>✦</i> NUMBER THEORY <i>✦</i> UNITS <i>✦</i> GRAPHING <i>✦</i> ENCRYPTED LOCAL WORKSPACE</span></div>
+
+      <section id="download" class="device-area">
+        <div class="section-heading">
+          <span>01 / DOWNLOAD</span>
+          <h2>Choose your surface</h2>
+        </div>
+        <div class="device-tabs" role="tablist" aria-label="Choose a device">
+          <button id="tab-mac" role="tab" aria-controls="panel-mac" aria-selected="true" data-device="mac">MAC</button>
+          <button id="tab-android" role="tab" aria-controls="panel-android" aria-selected="false" data-device="android">ANDROID</button>
+          <button id="tab-others" role="tab" aria-controls="panel-others" aria-selected="false" data-device="others">OTHERS / WEB</button>
+        </div>
+
+        <div id="panel-mac" class="device-panel active" role="tabpanel" aria-labelledby="tab-mac">
+          <div class="device-summary">
+            <span class="device-number">SURFACE / 01</span>
+            <h3>Mac</h3>
+            <p>A single <code>.command</code> launcher contains the complete calculator. It expands the app into your Library and opens it in your default browser.</p>
+            <a class="button primary" href="Calculator.command" download>DOWNLOAD CALCULATOR.COMMAND</a>
+          </div>
+          <div class="device-instructions">
+            <h4>OPEN A .COMMAND ON A MAC — 101</h4>
+            <ol class="steps">
+              <li>Download <strong>Calculator.command</strong> to your Downloads folder.</li>
+              <li>Open Terminal, then run the three lines below exactly.</li>
+              <li>If macOS asks for approval, Control-click the file and choose <strong>Open</strong>, or approve it in Privacy &amp; Security.</li>
+            </ol>
+            <pre>cd ~/Downloads
+chmod +x "Calculator.command"
+./"Calculator.command"</pre>
+            <p class="safety-note">The launcher does not request administrator access and does not alter Gatekeeper or quarantine settings. Review the plain-text script before running it if you wish.</p>
+          </div>
+        </div>
+
+        <div id="panel-android" class="device-panel" role="tabpanel" aria-labelledby="tab-android" hidden>
+          <div class="device-summary">
+            <span class="device-number">SURFACE / 02</span>
+            <h3>Android</h3>
+            <p>An offline Android WebView package with the same self-contained calculation engine and device-local data model.</p>
+            <a class="button primary" href="Calculator.apk" download>DOWNLOAD CALCULATOR.APK</a>
+          </div>
+          <div class="device-instructions">
+            <h4>INSTALL ON ANDROID</h4>
+            <ol class="steps">
+              <li>Download <strong>Calculator.apk</strong> on the Android device.</li>
+              <li>Open the download. Android may ask you to allow installs from this browser or file manager.</li>
+              <li>Install, then disable that temporary “install unknown apps” permission if you no longer need it.</li>
+            </ol>
+            <p class="safety-note">This APK is a local calculator. It does not install, clone, conceal or remove other apps. Android keeps its data inside the calculator’s normal app sandbox.</p>
+          </div>
+        </div>
+
+        <div id="panel-others" class="device-panel" role="tabpanel" aria-labelledby="tab-others" hidden>
+          <div class="device-summary">
+            <span class="device-number">SURFACE / 03</span>
+            <h3>Web / other</h3>
+            <p>Run the online copy or download the single HTML file. Once loaded, calculation and storage stay in your browser.</p>
+            <a class="button primary" href="Calculator.html">TRY ONLINE</a>
+            <a class="button" href="Calculator.html" download>DOWNLOAD SINGLE HTML</a>
+          </div>
+          <div class="device-instructions">
+            <h4>ONE FILE, NO BUILD STEP</h4>
+            <ol class="steps">
+              <li>Download <strong>Calculator.html</strong>.</li>
+              <li>Open it in a modern browser with JavaScript, Web Workers, local storage and Web Crypto enabled.</li>
+              <li>Keep the file wherever you like. Your preferences and encrypted workspace belong to that browser profile.</li>
+            </ol>
+            <p class="safety-note">Private-browser modes may delete local storage when the window closes. Export any encrypted workspace backup you need before clearing browser data.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="section-heading">
+          <span>02 / ENGINE</span>
+          <h2>Broad mathematics, one keyboard</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><span class="feature-index">01</span><div><h3>Arbitrary precision</h3><p>Choose 64 to 2,048 significant digits for BigNumber calculations such as <code>2^4096</code>.</p></div></article>
+          <article class="feature"><span class="feature-index">02</span><div><h3>Symbolic tools</h3><p>Simplify expressions and calculate symbolic derivatives with direct commands.</p></div></article>
+          <article class="feature"><span class="feature-index">03</span><div><h3>Linear algebra</h3><p>Determinants, inverses, eigenvalues, rank, trace, matrix arithmetic and vectors.</p></div></article>
+          <article class="feature"><span class="feature-index">04</span><div><h3>Statistics</h3><p>Means, medians, modes, variance, deviation, quantiles, correlation and sequences.</p></div></article>
+          <article class="feature"><span class="feature-index">05</span><div><h3>Number theory</h3><p>Exact BigInt Fibonacci, GCD/LCM, primality testing and integer factorization helpers.</p></div></article>
+          <article class="feature"><span class="feature-index">06</span><div><h3>Complex plane</h3><p>Use <code>i</code> directly for roots, powers and functions over complex numbers.</p></div></article>
+          <article class="feature"><span class="feature-index">07</span><div><h3>Units</h3><p>Convert length, mass, temperature, energy, pressure, data, speed, angle and more.</p></div></article>
+          <article class="feature"><span class="feature-index">08</span><div><h3>Responsive graphing</h3><p>Plot a function over any finite x-range without blocking the calculator interface.</p></div></article>
+        </div>
+      </section>
+
+      <section id="privacy" class="privacy">
+        <div>
+          <div class="eyebrow">OPTIONAL LOCAL WORKSPACE</div>
+          <h2>Your six digits. Your device.</h2>
+          <p>On first run, you can create a six-digit PIN or continue calculating without one. Enter the PIN as the complete calculator expression and press <strong>=</strong> to unlock your private workspace.</p>
+          <ul>
+            <li>PBKDF2-SHA-256 key derivation</li>
+            <li>AES-GCM encrypted notes and formula shelf</li>
+            <li>No PIN stored in plain text</li>
+            <li>Encrypted backup export</li>
+          </ul>
+        </div>
+        <div class="truth-card">
+          <div class="eyebrow">CLEAR SECURITY BOUNDARY</div>
+          <h2>Private, not covert.</h2>
+          <p>The workspace is disclosed and stays within the browser’s or app’s normal sandbox. It does not install or hide other applications, bypass operating-system security, or remove apps from the device.</p>
+        </div>
+      </section>
+
+      <section id="support" class="support">
+        <div class="support-copy">
+          <div class="eyebrow">03 / SUPPORT</div>
+          <h2>Fuel the next calculation.</h2>
+          <p>If this free tool helps, you can support future improvements with Bitcoin.</p>
+          <div class="address">
+            <span id="btcAddress">1G3owA2kPUuYS45XGyj8p8M3kgdHQzePBs</span>
+            <button id="copyAddress" type="button">COPY</button>
+          </div>
+        </div>
+        <div class="qr">
+          <img src="assets/bitcoin-qr.jpg" alt="Bitcoin support QR code for address 1G3owA2kPUuYS45XGyj8p8M3kgdHQzePBs" width="329" height="327">
+          <span>SCAN WITH A BITCOIN WALLET</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Super Powerful Calculator is a broad general-purpose mathematical workbench, not literally every branch, theorem or specialized computer-algebra system. Verify high-stakes engineering, financial, medical and scientific results independently.</p>
+      <a href="https://github.com/richardjiangs/Super-Powerful-Calculator">VIEW SOURCE ON GITHUB ↗</a>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll("[data-device]"));
+      const panels = Array.from(document.querySelectorAll(".device-panel"));
+      tabs.forEach(tab => tab.addEventListener("click", () => {
+        tabs.forEach(item => item.setAttribute("aria-selected", String(item === tab)));
+        panels.forEach(panel => {
+          const active = panel.id === `panel-${tab.dataset.device}`;
+          panel.classList.toggle("active", active);
+          panel.hidden = !active;
+        });
+      }));
+
+      const toast = document.querySelector("#toast");
+      let timer;
+      document.querySelector("#copyAddress").addEventListener("click", async () => {
+        const address = document.querySelector("#btcAddress").textContent;
+        try {
+          await navigator.clipboard.writeText(address);
+        } catch {
+          const input = document.createElement("textarea");
+          input.value = address;
+          document.body.append(input);
+          input.select();
+          document.execCommand("copy");
+          input.remove();
+        }
+        toast.textContent = "Bitcoin address copied.";
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove("show"), 2200);
+      });
+    })();
+  </script>
+</body>
+</html>

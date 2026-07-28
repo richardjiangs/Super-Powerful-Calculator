@@ -1,0 +1,15 @@
+{
+  "name": "super-powerful-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:calculator": "node scripts/build-calculator.mjs",
+    "build:apk": "bash scripts/build-apk.sh",
+    "build": "npm run build:calculator && npm run build:apk",
+    "test": "node --test tests/engine.test.mjs"
+  },
+  "dependencies": {
+    "mathjs": "15.2.0"
+  }
+}

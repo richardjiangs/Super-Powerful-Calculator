@@ -1,0 +1,15 @@
+node_modules/
+.tools/
+.DS_Store
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+site/.next/
+site/dist/
+site/node_modules/
+site/.wrangler/
+site/.env*
+*.jks
+*.keystore
+*.idsig
